@@ -648,7 +648,7 @@ renderAll();measure();
 if(sb){try{const {data,error}=await sb.from('aquila_content').select('data').eq('id','main').maybeSingle();if(!error&&data&&data.data)base=data.data}catch(e){}}
 if(!base){try{const r=await fetch('content.json?t='+Date.now());if(r.ok)base=await r.json()}catch(e){}}
 try{loc=await idbGet('content')}catch(e){}
-C=Object.assign(DEF(),loc||{},base||{});if(loc&&(loc.v||0)<2&&!(base&&base.reviews&&base.reviews.length))C.reviews=DEF().reviews;C.v=2;C.rating=C.rating||{score:'',count:''};contentLoaded=true;
+C=Object.assign(DEF(),loc||{},base||{});const D0=DEF();if(!C.reviews||!C.reviews.length)C.reviews=D0.reviews;if(!C.menu||!C.menu.length)C.menu=D0.menu;if(!C.gallery||!C.gallery.length)C.gallery=D0.gallery;if(loc&&(loc.v||0)<2&&!(base&&base.reviews&&base.reviews.length))C.reviews=DEF().reviews;C.v=2;C.rating=C.rating||{score:'',count:''};contentLoaded=true;
 renderAll();measure()})();
 </script>
 </body>
