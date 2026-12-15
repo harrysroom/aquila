@@ -208,6 +208,18 @@ html{scroll-behavior:auto}
 .js .ch{opacity:1;transform:none;transition:none}
 .float,.pill .dot{animation:none}
 }
+
+/* Logo 3D, review marquee, stronger scroll reveals */
+.badge{position:relative;transform-style:preserve-3d;animation:logoFloat 6s ease-in-out infinite;box-shadow:0 0 0 8px rgba(255,255,255,.6),0 0 0 9px var(--line),0 35px 60px -20px rgba(0,0,0,.45),inset 0 0 40px rgba(0,0,0,.08)}
+.badge::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);background-size:250% 250%;animation:logoShine 5s ease-in-out infinite;pointer-events:none}
+@keyframes logoFloat{0%,100%{transform:perspective(900px) rotateY(-7deg) rotateX(4deg) translateY(0)}50%{transform:perspective(900px) rotateY(7deg) rotateX(-4deg) translateY(-14px)}}
+@keyframes logoShine{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
+.rlist{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rtrack{display:flex;gap:clamp(14px,2vw,22px);flex:none;padding-right:clamp(14px,2vw,22px);animation:rmove 55s linear infinite}
+.rlist:hover .rtrack{animation-play-state:paused}
+.rtrack blockquote{width:min(330px,82vw);flex:none}
+@keyframes rmove{to{transform:translateX(-100%)}}
+.js .reveal{transform:translateY(70px) rotateX(12deg) scale(.96);transform-origin:50% 100%}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -466,7 +478,7 @@ $('#tabs').innerHTML=cats.map(c=>`<button class="tab${c===curCat?' on':''}" role
 $('#mgrid').innerHTML=C.menu.filter(m=>(m.cat||'Weitere')===curCat).map(m=>`<article class="mi glass tilt in"><div class="mimg">${m.img?`<img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy">`:`<svg viewBox="0 0 120 120"><use href="#${symFor(m.cat)}"/></svg>`}</div>${m.price?`<b class="pr">${esc(m.price)}</b>`:''}<div class="mtx"><h3>${esc(m.name)}</h3>${m.desc?`<p>${esc(m.desc)}</p>`:''}</div></article>`).join('')||'<p class="note">Noch keine Einträge.</p>';
 $('#mfiles').innerHTML=C.files.map(f=>`<button class="btn btn-l" data-file="${f.id}">${f.type==='pdf'?'Karte als PDF öffnen':'Kartenseite ansehen'}: ${esc(f.name||'Karte')}</button>`).join('')}
 function renderReviews(){
-$('#rlist').innerHTML=(C.reviews||[]).map((v,i)=>`<blockquote class="glass tilt reveal in s3d" data-s="${i%2?-1:1}"><div class="rtop"><span style="width:20px;display:block">${G}</span><span class="stars">${'★'.repeat(v.stars||5)}${'☆'.repeat(5-(v.stars||5))}</span></div><p>${esc(v.text)}</p><footer>${esc(v.name)}, Google${v.when?' · '+esc(v.when):''}</footer></blockquote>`).join('');
+const rcards=(C.reviews||[]).map(v=>`<blockquote class="glass"><div class="rtop"><span style="width:20px;display:block">${G}</span><span class="stars">${'★'.repeat(v.stars||5)}${'☆'.repeat(5-(v.stars||5))}</span></div><p>${esc(v.text)}</p><footer>${esc(v.name)}, Google${v.when?' · '+esc(v.when):''}</footer></blockquote>`).join('');$('#rlist').innerHTML=`<div class="rtrack">${rcards}</div><div class="rtrack" aria-hidden="true">${rcards}</div>`;
 measure()}
 const PH=[['hookah','Foto folgt'],['cocktail','Foto folgt'],['dice','Foto folgt'],['pizza','Foto folgt'],['cup','Foto folgt'],['hookah','Foto folgt']];
 let gring=null,gview=[],contentLoaded=false;
